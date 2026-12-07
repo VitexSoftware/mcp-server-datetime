@@ -1,5 +1,7 @@
 # mcp-server-datetime
 
+[Clock](mcp-server-datetime.svg?raw=true)
+
 Model Context Protocol (MCP) server that gives AI agents a reliable sense of
 time. Language models do not know today's date; this server tells them the
 current date and time in a configured time zone and answers calendar
