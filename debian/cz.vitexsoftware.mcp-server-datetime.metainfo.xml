@@ -6,6 +6,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
   <developer id="cz.vitexsoftware"><name>VitexSoftware</name></developer>
+  <icon type="stock">mcp-server-datetime</icon>
   <description>
     <p>Model Context Protocol server that tells AI agents the current date and time in a configured time zone and answers calendar questions offline: weekdays, ISO weeks, public holidays, working days, date arithmetic and time-zone conversion.</p>
   </description>
