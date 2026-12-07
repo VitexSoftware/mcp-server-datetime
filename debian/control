@@ -1,0 +1,33 @@
+Source: mcp-server-datetime
+Section: python
+Priority: optional
+Maintainer: Vítězslav Dvořák <info@vitexsoftware.cz>
+Build-Depends: debhelper-compat (= 13), dh-python, pybuild-plugin-pyproject, python3-all, python3-setuptools
+Standards-Version: 4.6.2
+Homepage: https://github.com/VitexSoftware/mcp-server-datetime
+Vcs-Git: https://github.com/VitexSoftware/mcp-server-datetime.git
+Vcs-Browser: https://github.com/VitexSoftware/mcp-server-datetime
+
+Package: mcp-server-datetime
+Architecture: all
+Depends: ${misc:Depends}, ${python3:Depends},
+ python3-fastmcp (>= 4.1.4),
+ python3-mcp,
+ python3-pydantic (>= 2),
+ python3-holidays,
+ tzdata,
+Description: MCP server for current date, time, working days and holidays
+ Model Context Protocol (MCP) server that tells AI agents the current date
+ and time in a configured time zone and answers calendar questions offline:
+ weekdays, ISO weeks, public holidays, working days, date arithmetic and
+ time-zone conversion.
+
+Package: mcprack-mcp-server-datetime
+Architecture: all
+Depends: ${misc:Depends},
+ mcprack (>= 1.6.0),
+ mcp-server-datetime (= ${binary:Version}),
+Description: Registers Date and Time MCP server into mcprack catalog
+ Companion package for mcp-server-datetime. Installing it registers
+ the mcp-server-datetime binary as an available MCP server in the local
+ mcprack instance; removing it unregisters it again.

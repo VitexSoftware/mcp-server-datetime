@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-server-datetime"
+version = "0.1.0"
+description = "MCP server giving AI agents the current date and time, working days and public holidays"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Vítězslav Dvořák", email = "info@vitexsoftware.cz" }]
+dependencies = ["fastmcp>=4.1.4", "holidays>=0.40"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+]
+
+[project.scripts]
+mcp-server-datetime = "mcp_server_datetime.server:main"
+
+[project.urls]
+Homepage = "https://github.com/VitexSoftware/mcp-server-datetime"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"

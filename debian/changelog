@@ -1,0 +1,6 @@
+mcp-server-datetime (0.1.0) unstable; urgency=medium
+
+  * Initial release: current date/time, calendar facts, working days,
+    public holidays and time-zone conversion for AI agents (vitex#270).
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Mon, 07 Dec 2026 13:20:11 +0100

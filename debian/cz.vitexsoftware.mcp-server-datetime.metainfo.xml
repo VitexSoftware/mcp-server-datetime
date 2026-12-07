@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="console-application">
+  <id>cz.vitexsoftware.mcp-server-datetime</id>
+  <name>Date and Time MCP Server</name>
+  <summary>Current date and time, working days and public holidays for AI agents</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="cz.vitexsoftware"><name>VitexSoftware</name></developer>
+  <description>
+    <p>Model Context Protocol server that tells AI agents the current date and time in a configured time zone and answers calendar questions offline: weekdays, ISO weeks, public holidays, working days, date arithmetic and time-zone conversion.</p>
+  </description>
+  <url type="homepage">https://github.com/VitexSoftware/mcp-server-datetime</url>
+  <url type="vcs-browser">https://github.com/VitexSoftware/mcp-server-datetime</url>
+  <url type="bugtracker">https://github.com/VitexSoftware/mcp-server-datetime/issues</url>
+  <content_rating type="oars-1.1"/>
+  <provides><binary>mcp-server-datetime</binary></provides>
+  <releases><release version="0.1.0" date="2026-12-07"/></releases>
+</component>

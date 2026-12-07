@@ -1,0 +1,355 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vitexsoftware/mcp-server-datetime",
+  "title": "Date and Time MCP Server",
+  "description": "Current date and time, working days and public holidays for AI agents.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/VitexSoftware/mcp-server-datetime",
+  "repository": {
+    "url": "https://github.com/VitexSoftware/mcp-server-datetime",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "mcp-server-datetime",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DATETIME_TIMEZONE",
+          "description": "Default IANA time zone",
+          "default": "Europe/Prague"
+        },
+        {
+          "name": "DATETIME_COUNTRY",
+          "description": "Default ISO 3166-1 country for public holidays",
+          "default": "CZ"
+        },
+        {
+          "name": "DATETIME_LOCALE",
+          "description": "Language of weekday, month and holiday names",
+          "default": "cs",
+          "choices": [
+            "cs",
+            "en"
+          ]
+        },
+        {
+          "name": "DATETIME_TRANSPORT",
+          "description": "MCP transport",
+          "default": "stdio"
+        },
+        {
+          "name": "DATETIME_READ_ONLY",
+          "description": "Accepted for uniformity; all tools are read-only",
+          "default": "true"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "cz.vitexsoftware.mcp": {
+        "uuid": "0a3a5231-8853-433a-a331-a5b7ed46260e",
+        "author": {
+          "name": "Vítězslav Dvořák",
+          "url": "https://github.com/VitexSoftware"
+        },
+        "topics": [
+          "datetime",
+          "calendar",
+          "holidays"
+        ],
+        "category": "utilities",
+        "longDescription": [
+          "Language models do not know the current date. This server gives an agent the current date and time in a configured time zone and answers calendar questions deterministically and offline.",
+          "It knows weekends and public holidays (python holidays library), so it can count working days, shift deadlines by working days and tell whether today is a working day."
+        ],
+        "tools": [
+          {
+            "name": "get_current_datetime",
+            "description": "Return the current date and time: ISO 8601, weekday, ISO week, day of year, UTC offset, DST, unix timestamp, and whether today is a working day or a public holiday.",
+            "title": "Get Current Date and Time",
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "inputSchema": {
+              "properties": {
+                "timezone": {
+                  "anyOf": [
+                    {
+                      "maxLength": 64,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "IANA time zone, e.g. Europe/Prague or UTC (default: server setting)"
+                },
+                "country": {
+                  "anyOf": [
+                    {
+                      "maxLength": 8,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "ISO 3166-1 alpha-2 country for public holidays, e.g. CZ (default: server setting)"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "get_date_info",
+            "description": "Describe a calendar day: weekday, ISO week, holiday, working day, previous and next working day.",
+            "title": "Get Date Information",
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "inputSchema": {
+              "properties": {
+                "date": {
+                  "description": "Day as YYYY-MM-DD",
+                  "maxLength": 32,
+                  "minLength": 10,
+                  "type": "string"
+                },
+                "country": {
+                  "anyOf": [
+                    {
+                      "maxLength": 8,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "ISO 3166-1 alpha-2 country for public holidays, e.g. CZ (default: server setting)"
+                }
+              },
+              "required": [
+                "date"
+              ],
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "date_difference",
+            "description": "Count calendar days, weeks and working days between two dates. The result is negative when end is before start; use it to tell how many days an item is overdue or remains.",
+            "title": "Date Difference",
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "inputSchema": {
+              "properties": {
+                "start": {
+                  "description": "First day as YYYY-MM-DD",
+                  "maxLength": 32,
+                  "minLength": 10,
+                  "type": "string"
+                },
+                "end": {
+                  "description": "Second day as YYYY-MM-DD",
+                  "maxLength": 32,
+                  "minLength": 10,
+                  "type": "string"
+                },
+                "country": {
+                  "anyOf": [
+                    {
+                      "maxLength": 8,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "ISO 3166-1 alpha-2 country for public holidays, e.g. CZ (default: server setting)"
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "shift_date",
+            "description": "Add or subtract months, weeks, days and then working days (skipping weekends and public holidays) to a date. Negative values go back in time.",
+            "title": "Shift Date",
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "inputSchema": {
+              "properties": {
+                "date": {
+                  "description": "Start day as YYYY-MM-DD",
+                  "maxLength": 32,
+                  "minLength": 10,
+                  "type": "string"
+                },
+                "days": {
+                  "default": 0,
+                  "description": "Calendar days to add (negative to subtract)",
+                  "maximum": 36500,
+                  "minimum": -36500,
+                  "type": "integer"
+                },
+                "weeks": {
+                  "default": 0,
+                  "description": "Weeks to add (negative to subtract)",
+                  "maximum": 5200,
+                  "minimum": -5200,
+                  "type": "integer"
+                },
+                "months": {
+                  "default": 0,
+                  "description": "Months to add; the day is clamped to the month's end",
+                  "maximum": 1200,
+                  "minimum": -1200,
+                  "type": "integer"
+                },
+                "working_days": {
+                  "default": 0,
+                  "description": "Working days to add after the other shifts",
+                  "maximum": 10000,
+                  "minimum": -10000,
+                  "type": "integer"
+                },
+                "country": {
+                  "anyOf": [
+                    {
+                      "maxLength": 8,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "ISO 3166-1 alpha-2 country for public holidays, e.g. CZ (default: server setting)"
+                }
+              },
+              "required": [
+                "date"
+              ],
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "convert_timezone",
+            "description": "Convert a date-time to another IANA time zone.",
+            "title": "Convert Time Zone",
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "inputSchema": {
+              "properties": {
+                "datetime": {
+                  "description": "ISO 8601 date-time; an included offset wins over from_timezone",
+                  "maxLength": 40,
+                  "minLength": 10,
+                  "type": "string"
+                },
+                "to_timezone": {
+                  "description": "Target IANA time zone, e.g. America/New_York",
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                "from_timezone": {
+                  "anyOf": [
+                    {
+                      "maxLength": 64,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "Zone of a date-time without offset (default: server setting)"
+                }
+              },
+              "required": [
+                "datetime",
+                "to_timezone"
+              ],
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "list_holidays",
+            "description": "List the public holidays of a year for a country.",
+            "title": "List Public Holidays",
+            "annotations": {
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false,
+              "readOnlyHint": true
+            },
+            "inputSchema": {
+              "properties": {
+                "year": {
+                  "description": "Year, 1900-2100",
+                  "maximum": 2100,
+                  "minimum": 1900,
+                  "type": "integer"
+                },
+                "country": {
+                  "anyOf": [
+                    {
+                      "maxLength": 8,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "description": "ISO 3166-1 alpha-2 country for public holidays, e.g. CZ (default: server setting)"
+                }
+              },
+              "required": [
+                "year"
+              ],
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        ]
+      }
+    }
+  }
+}
